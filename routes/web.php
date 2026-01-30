@@ -1,0 +1,62 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PegawaiController;
+
+/*
+|--------------------------------------------------------------------------
+| Redirect awal
+|--------------------------------------------------------------------------
+*/
+Route::get('/', function () {
+    return redirect('/dashboard/pegawai');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Semua halaman setelah login
+|--------------------------------------------------------------------------
+*/
+Route::middleware(['auth'])->group(function () {
+
+    /*
+    | Data Pegawai (CRUD + Search)
+    */
+    Route::get('/dashboard/pegawai', [PegawaiController::class, 'index'])
+        ->name('pegawai.index');
+
+    Route::get('/dashboard/pegawai/create', [PegawaiController::class, 'create'])
+        ->name('pegawai.create');
+
+    Route::post('/dashboard/pegawai', [PegawaiController::class, 'store'])
+        ->name('pegawai.store');
+
+    Route::get('/dashboard/pegawai/{id}/edit', [PegawaiController::class, 'edit'])
+        ->name('pegawai.edit');
+
+    Route::put('/dashboard/pegawai/{id}', [PegawaiController::class, 'update'])
+        ->name('pegawai.update');
+
+    Route::delete('/dashboard/pegawai/{id}', [PegawaiController::class, 'destroy'])
+        ->name('pegawai.destroy');
+
+    /*
+    | Profile
+    */
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Auth bawaan Laravel
+|--------------------------------------------------------------------------
+*/
+require __DIR__.'/auth.php';
