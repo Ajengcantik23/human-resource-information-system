@@ -36,6 +36,13 @@
             </a>
         </li>
 
+        <li class="menu-item {{ request()->routeIs('gaji-pegawai.*') ? 'active' : '' }}">
+            <a href="{{ route('gaji-pegawai.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-wallet"></i>
+                <div data-i18n="Analytics">Gaji Pegawai</div>
+            </a>
+        </li>
+        
         <li class="menu-item {{ request()->routeIs('kenaikan-gaji.*') ? 'active' : '' }}">
             <a href="{{ route('kenaikan-gaji.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-money"></i>

@@ -12,7 +12,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('gaji_pegawai', function (Blueprint $table) {
-            $table->id();            
+            $table->id();
+            $table->foreignId('pegawai_id')->constrained('pegawai')->onDelete('cascade'); // Assuming table name is 'pegawai'
+            $table->decimal('gaji_sekarang', 15, 2)->default(0);
+            $table->date('tanggal_kenaikan_gaji');
             $table->timestamps();
         });
     }

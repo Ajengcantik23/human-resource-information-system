@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\KenaikanGajiController;
+use App\Http\Controllers\GajiPegawaiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -47,6 +48,13 @@ Route::middleware(['auth'])->group(function () {
     */
     Route::resource('dashboard/kenaikan-gaji', KenaikanGajiController::class)
         ->names('kenaikan-gaji');
+
+    /*
+    | Gaji Pegawai
+    */
+    Route::resource('dashboard/gaji-pegawai', GajiPegawaiController::class)
+        ->names('gaji-pegawai')
+        ->only(['index', 'create', 'store', 'destroy']);
 
     /*
     | Profile

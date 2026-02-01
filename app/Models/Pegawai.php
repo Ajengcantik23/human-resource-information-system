@@ -19,4 +19,9 @@ class Pegawai extends Model
         'unit_kerja',
         'aksi',
     ];
+
+    public function gajiPegawai()
+    {
+        return $this->hasOne(GajiPegawai::class);
+    }
 }

@@ -107,6 +107,14 @@
                 {{-- Row 5 --}}
                 <div class="row mb-4">
                     <div class="col-md-6">
+                        <label class="form-label">Gaji Pokok Awal</label>
+                        <input type="number" name="gaji_pokok"
+                            class="form-control @error('gaji_pokok') is-invalid @enderror" value="{{ old('gaji_pokok') }}" required>
+                        @error('gaji_pokok')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                    </div>
+                    <div class="col-md-6">
                         <label class="form-label">TMT Gaji</label>
                         <input type="date" name="tmt_gaji"
                             class="form-control @error('tmt_gaji') is-invalid @enderror" value="{{ old('tmt_gaji') }}">

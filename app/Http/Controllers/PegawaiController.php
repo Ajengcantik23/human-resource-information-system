@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pegawai;
+use App\Models\GajiPegawai;
+use App\Services\SalaryService;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class PegawaiController extends Controller
 {
@@ -12,6 +15,9 @@ class PegawaiController extends Controller
      */
     public function index(Request $request)
     {
+        // Auto-check for salary increases whenever the list is accessed
+        SalaryService::checkAndApplyIncreases();
+
         $search = $request->search;
         $per_page = $request->per_page ?? 10; // default 10
 
@@ -53,9 +59,35 @@ class PegawaiController extends Controller
             'golongan' => 'required|string|max:50',
             'jabatan' => 'required|string|max:100',
             'unit_kerja' => 'required|string|max:100',
+            'unit_kerja' => 'required|string|max:100',
+            // fields not in pegawai table but needed for salary info
+            'tmt_gaji' => 'required|date',
+            'gaji_pokok' => 'required|numeric',
         ]);
 
-        Pegawai::create($validated);
+        // Create Pegawai
+        $pegawai = Pegawai::create([
+            'nama' => $validated['nama'],
+            'nip' => $validated['nip'],
+            'tempat_lahir' => $validated['tempat_lahir'],
+            'tanggal_lahir' => $validated['tanggal_lahir'],
+            'pangkat' => $validated['pangkat'],
+            'golongan' => $validated['golongan'],
+            'jabatan' => $validated['jabatan'],
+            'unit_kerja' => $validated['unit_kerja'],
+        ]);
+        
+        // Calculate next salary increase date (2 years from TMT)
+        // Refactor: We now use tanggal_kenaikan_gaji as "Last Increase Date"
+        $tmt = Carbon::parse($validated['tmt_gaji']);
+        //$nextIncrease = $tmt->copy()->addYears(2);
+
+        // Create GajiPegawai
+        GajiPegawai::create([
+            'pegawai_id' => $pegawai->id,
+            'gaji_sekarang' => $validated['gaji_pokok'],
+            'tanggal_kenaikan_gaji' => $tmt,
+        ]);
 
         return redirect()
             ->route('pegawai.index')
