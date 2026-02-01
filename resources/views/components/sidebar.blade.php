@@ -1,7 +1,7 @@
 <!-- Menu -->
 <aside id="layout-menu" class="layout-menu menu-vertical menu bg-menu-theme pt-4">
     <div class="app-brand demo">
-        <a href="{{ route('dashboard') }}" class="app-brand-link">
+        <a href="{{ route('pegawai.index') }}" class="app-brand-link">
             {{-- <span class="app-brand-logo demo">
                 <img src="{{ asset('assets/img/SMKN2.png') }}" alt="SMKN2 Logo" width="40" height="40">
             </span> --}}
@@ -33,6 +33,13 @@
             <a href="{{ route('pegawai.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-group"></i>
                 <div data-i18n="Analytics">Pegawai</div>
+            </a>
+        </li>
+
+        <li class="menu-item {{ request()->routeIs('kenaikan-gaji.*') ? 'active' : '' }}">
+            <a href="{{ route('kenaikan-gaji.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-money"></i>
+                <div data-i18n="Analytics">Kenaikan Gaji</div>
             </a>
         </li>
 

@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\KenaikanGajiController;
 
 /*
 |--------------------------------------------------------------------------
@@ -40,6 +41,12 @@ Route::middleware(['auth'])->group(function () {
 
     Route::delete('/dashboard/pegawai/{id}', [PegawaiController::class, 'destroy'])
         ->name('pegawai.destroy');
+
+    /*
+    | Kenaikan Gaji
+    */
+    Route::resource('dashboard/kenaikan-gaji', KenaikanGajiController::class)
+        ->names('kenaikan-gaji');
 
     /*
     | Profile
