@@ -106,19 +106,6 @@
                     </div>
                 </div>
 
-                {{-- Row 5 --}}
-                <div class="row mb-4">
-                    <div class="col-md-6">
-                        <label class="form-label">TMT Gaji</label>
-                        <input type="date" name="tmt_gaji"
-                            class="form-control @error('tmt_gaji') is-invalid @enderror"
-                            value="{{ old('tmt_gaji', $pegawai->tmt_gaji) }}">
-                        @error('tmt_gaji')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
-                </div>
-
                 {{-- Action --}}
                 <div class="d-flex justify-content-end">
                     <button type="submit" class="btn btn-primary">

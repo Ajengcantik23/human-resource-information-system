@@ -52,6 +52,9 @@ Route::middleware(['auth'])->group(function () {
     /*
     | Gaji Pegawai
     */
+    Route::any('dashboard/gaji-pegawai/{id}/print', [GajiPegawaiController::class, 'print'])
+        ->name('gaji-pegawai.print');
+
     Route::resource('dashboard/gaji-pegawai', GajiPegawaiController::class)
         ->names('gaji-pegawai')
         ->only(['index', 'create', 'store', 'destroy']);

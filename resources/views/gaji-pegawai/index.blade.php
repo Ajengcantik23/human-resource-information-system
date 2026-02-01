@@ -52,6 +52,7 @@
                             <th>Gaji Sekarang</th>
                             <th>Tanggal Kenaikan Terakhir</th>
                             <th>Jadwal Kenaikan Selanjutnya</th>
+                            <th>Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -77,6 +78,20 @@
                                     @endphp
                                     <span class="badge bg-label-info">{{ $next->format('d F Y') }}</span>
                                 </td>
+                                <td>
+                                    <button type="button" 
+                                        onclick="openPrintModal('{{ route('gaji-pegawai.print', $item->id) }}', '{{ $next->format('Y-m-d') }}')" 
+                                        class="btn btn-sm btn-outline-secondary" title="Cetak Surat">
+                                        <i class="bx bx-printer"></i>
+                                    </button>
+                                    
+                                    {{-- Delete button if needed, or keep hidden --}}
+                                    <form action="{{ route('gaji-pegawai.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus data gaji ini?')">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus"><i class="bx bx-trash"></i></button>
+                                    </form>
+                                </td>
                             </tr>
                         @empty
                              <tr>
@@ -96,4 +111,92 @@
 
         </div>
     </div>
+
+    <!-- Print Modal -->
+    <div class="modal fade" id="modalPrint" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <form id="formPrint" action="" method="POST" target="_blank">
+                    @csrf
+                    <div class="modal-header">
+                        <h5 class="modal-title">Cetak Surat Pemberitahuan</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Nomor Surat</label>
+                            <input type="text" name="nomor_surat" class="form-control" placeholder="Contoh: 800/123/Set/2026" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Dasar Peraturan</label>
+                            <input type="text" name="dasar_peraturan" class="form-control" placeholder="Contoh: Pasal 1 Peraturan Pemerintah Nomor 10 Tahun 2024 tanggal 26 Januari 2024" value="Pasal 1 Peraturan Pemerintah Nomor 10 Tahun 2024 tanggal 26 Januari 2024" required>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Nomor SK Dinas</label>
+                                <input type="text" name="nomor_sk" class="form-control" placeholder="Contoh: 822.1/..." required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tanggal SK Dinas</label>
+                                <input type="date" name="tanggal_sk" class="form-control">
+                            </div>
+                        </div>
+                         
+                        <label class="form-label">Masa Kerja</label>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="number" name="masa_kerja_tahun" class="form-control" placeholder="Tahun" min="0">
+                                    <span class="input-group-text">Thn</span>
+                                </div>
+                            </div>
+                             <div class="col-md-6">
+                                <div class="input-group">
+                                    <input type="number" name="masa_kerja_bulan" class="form-control" placeholder="Bulan" min="0" max="11">
+                                    <span class="input-group-text">Bln</span>
+                                </div>
+                            </div>
+                        </div>
+                         
+                         <div class="mb-3">
+                            <label class="form-label">Tanggal Kenaikan Selanjutnya</label>
+                             <input type="date" name="tanggal_gaji_baru" id="tanggal_gaji_baru" class="form-control">
+                              <div class="form-text">Tanggal kenaikan gaji yang akan datang.</div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary" onclick="setTimeout(() => { $('#modalPrint').modal('hide'); }, 1000);">
+                            <i class="bx bx-printer me-1"></i> Cetak PDF
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @push('scripts')
+    <script>
+        function openPrintModal(url, nextDate) {
+            // Set form action
+            document.getElementById('formPrint').action = url;
+            
+            // Set next date if available, otherwise clear
+            if(nextDate) {
+                 // Format: YYYY-MM-DD
+                 // Assumes nextDate is passed as YYYY-MM-DD string
+                 document.getElementById('tanggal_gaji_baru').value = nextDate;
+            } else {
+                 document.getElementById('tanggal_gaji_baru').value = '';
+            }
+
+            // Show modal
+            var myModal = new bootstrap.Modal(document.getElementById('modalPrint'));
+            myModal.show();
+        }
+    </script>
+    @endpush
+
 </x-main-layout>

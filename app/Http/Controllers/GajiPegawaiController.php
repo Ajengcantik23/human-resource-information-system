@@ -6,6 +6,7 @@ use App\Models\GajiPegawai;
 use App\Models\Pegawai;
 use Illuminate\Http\Request;
 use App\Services\SalaryService;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class GajiPegawaiController extends Controller
 {
@@ -71,5 +72,31 @@ class GajiPegawaiController extends Controller
         $gajiPegawai->delete();
         return redirect()->route('gaji-pegawai.index')
             ->with('success', 'Data gaji pegawai berhasil dihapus');
+    }
+
+    /**
+     * Print PDF for the specified resource.
+     */
+    public function print(Request $request, $id)
+    {
+        $gajiPegawai = GajiPegawai::with('pegawai')->findOrFail($id);
+        
+        $data = [
+            'gajiPegawai' => $gajiPegawai,
+            'nomor_surat' => $request->nomor_surat ?? '....',
+            'nomor_sk' => $request->nomor_sk ?? '....',
+            'tanggal_sk' => $request->tanggal_sk,
+            'masa_kerja_tahun' => $request->masa_kerja_tahun ?? '-',
+            'masa_kerja_bulan' => $request->masa_kerja_bulan ?? '-',
+            'tanggal_gaji_baru' => $request->tanggal_gaji_baru,
+            'dasar_peraturan' => $request->dasar_peraturan 
+        ];
+
+        $pdf = Pdf::loadView('gaji-pegawai.print', $data);
+        
+        // Define paper size and orientation if needed
+        $pdf->setPaper('A4', 'portrait');
+
+        return $pdf->stream('Surat_Kenaikan_Gaji_' . $gajiPegawai->pegawai->nip . '.pdf');
     }
 }

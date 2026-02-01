@@ -114,14 +114,6 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-                    <div class="col-md-6">
-                        <label class="form-label">TMT Gaji</label>
-                        <input type="date" name="tmt_gaji"
-                            class="form-control @error('tmt_gaji') is-invalid @enderror" value="{{ old('tmt_gaji') }}">
-                        @error('tmt_gaji')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
-                    </div>
                 </div>
 
                 {{-- Action --}}
