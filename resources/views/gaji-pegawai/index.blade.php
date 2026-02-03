@@ -1,13 +1,13 @@
 <x-main-layout title="Data Gaji Pegawai">
     <div class="card">
         <div class="card-body">
-            
+
             <div class="d-flex align-items-center justify-content-between mb-3">
                 <div>
-                     <h5 class="card-title mb-2">Data Gaji Pegawai</h5>
-                     <p class="card-subtitle text-muted mb-0">Informasi gaji dan kenaikan berkala pegawai</p>
+                    <h5 class="card-title mb-2">Data Gaji Pegawai</h5>
+                    <p class="card-subtitle text-muted mb-0">Informasi gaji dan kenaikan berkala pegawai</p>
                 </div>
-                 <a href="{{ route('gaji-pegawai.create') }}" class="btn btn-primary">
+                <a href="{{ route('gaji-pegawai.create') }}" class="btn btn-primary">
                     <i class="bx bx-plus me-md-1"></i>
                     <span class="d-none d-sm-inline-block">Tambah Data</span>
                 </a>
@@ -47,8 +47,7 @@
                     <thead class="bg-light">
                         <tr>
                             <th width="5%" class="text-center">No</th>
-                            <th>Nama Pegawai</th>
-                            <th>NIP</th>
+                            <th>Pegawai</th>
                             <th>Gaji Sekarang</th>
                             <th>Tanggal Kenaikan Terakhir</th>
                             <th>Jadwal Kenaikan Selanjutnya</th>
@@ -58,16 +57,14 @@
                     <tbody>
                         @forelse ($gajiPegawai as $item)
                             <tr>
-                                <td class="text-center">{{ $loop->iteration + ($gajiPegawai->currentPage() - 1) * $gajiPegawai->perPage() }}</td>
-                                <td>
-                                    @if($item->pegawai)
-                                        <span class="fw-medium">{{ $item->pegawai->nama }}</span>
-                                    @else
-                                        <span class="text-danger">Pegawai Terhapus</span>
-                                    @endif
+                                <td class="text-center">
+                                    {{ $loop->iteration + ($gajiPegawai->currentPage() - 1) * $gajiPegawai->perPage() }}
                                 </td>
-                                <td>{{ $item->pegawai->nip ?? '-' }}</td>
-                                <td>Rp. {{ number_format((float)$item->gaji_sekarang, 0, ',', '.') }}</td>
+                                    <td>
+                                    <span class="fw-medium">{{ $item->pegawai->nama }}</span>
+                                    <div class="text-muted small">NIP: {{ $item->pegawai->nip }}</div>
+                                </td>
+                                <td>Rp. {{ number_format((float) $item->gaji_sekarang, 0, ',', '.') }}</td>
                                 <td>
                                     {{ \Carbon\Carbon::parse($item->tanggal_kenaikan_gaji)->format('d F Y') }}
                                 </td>
@@ -79,22 +76,31 @@
                                     <span class="badge bg-label-info">{{ $next->format('d F Y') }}</span>
                                 </td>
                                 <td>
-                                    <button type="button" 
-                                        onclick="openPrintModal('{{ route('gaji-pegawai.print', $item->id) }}', '{{ $next->format('Y-m-d') }}')" 
+                                    <div class="d-flex flex-row gap-1">
+                                        <a href="{{ route('gaji-pegawai.edit', $item->id) }}"
+                                        class="btn btn-sm btn-outline-warning" title="Edit Data">
+                                        <i class="bx bx-edit-alt"></i>
+                                    </a>
+
+                                    <button type="button"
+                                        onclick="openPrintModal('{{ route('gaji-pegawai.print', $item->id) }}', '{{ $next->format('Y-m-d') }}')"
                                         class="btn btn-sm btn-outline-secondary" title="Cetak Surat">
                                         <i class="bx bx-printer"></i>
                                     </button>
-                                    
+
                                     {{-- Delete button if needed, or keep hidden --}}
-                                    <form action="{{ route('gaji-pegawai.destroy', $item->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Hapus data gaji ini?')">
+                                    <form action="{{ route('gaji-pegawai.destroy', $item->id) }}" method="POST"
+                                        class="d-inline" onsubmit="return confirm('Hapus data gaji ini?')">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus"><i class="bx bx-trash"></i></button>
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Hapus"><i
+                                                class="bx bx-trash"></i></button>
                                     </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
-                             <tr>
+                            <tr>
                                 <td colspan="6" class="text-center py-5">
                                     <div class="text-muted">Data gaji pegawai belum tersedia</div>
                                 </td>
@@ -125,50 +131,51 @@
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label">Nomor Surat</label>
-                            <input type="text" name="nomor_surat" class="form-control" placeholder="Contoh: 800/123/Set/2026" required>
+                            <input type="text" name="nomor_surat" class="form-control"
+                                placeholder="Contoh: 800/123/Set/2026" required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label">Dasar Peraturan</label>
-                            <input type="text" name="dasar_peraturan" class="form-control" placeholder="Contoh: Pasal 1 Peraturan Pemerintah Nomor 10 Tahun 2024 tanggal 26 Januari 2024" value="Pasal 1 Peraturan Pemerintah Nomor 10 Tahun 2024 tanggal 26 Januari 2024" required>
+                            <input type="text" name="dasar_peraturan" class="form-control"
+                                placeholder="Contoh: Pasal 1 Peraturan Pemerintah Nomor 10 Tahun 2024 tanggal 26 Januari 2024"
+                                value="Pasal 1 Peraturan Pemerintah Nomor 10 Tahun 2024 tanggal 26 Januari 2024"
+                                required>
                         </div>
 
                         <div class="row mb-3">
                             <div class="col-md-6">
                                 <label class="form-label">Nomor SK Dinas</label>
-                                <input type="text" name="nomor_sk" class="form-control" placeholder="Contoh: 822.1/..." required>
+                                <input type="text" name="nomor_sk" class="form-control"
+                                    placeholder="Contoh: 822.1/..." required>
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Tanggal SK Dinas</label>
                                 <input type="date" name="tanggal_sk" class="form-control">
                             </div>
                         </div>
-                         
-                        <label class="form-label">Masa Kerja</label>
+
                         <div class="row mb-3">
                             <div class="col-md-6">
+                                <label class="form-label">Masa Kerja (Tahun)</label>
                                 <div class="input-group">
-                                    <input type="number" name="masa_kerja_tahun" class="form-control" placeholder="Tahun" min="0">
-                                    <span class="input-group-text">Thn</span>
+                                    <input type="number" name="masa_kerja_tahun" class="form-control"
+                                        placeholder="Tahun" min="0">
+                                    <span class="input-group-text">Tahun</span>
                                 </div>
                             </div>
-                             <div class="col-md-6">
-                                <div class="input-group">
-                                    <input type="number" name="masa_kerja_bulan" class="form-control" placeholder="Bulan" min="0" max="11">
-                                    <span class="input-group-text">Bln</span>
-                                </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Tanggal Kenaikan Selanjutnya</label>
+                                <input type="date" name="tanggal_gaji_baru" id="tanggal_gaji_baru"
+                                    class="form-control">
+                                <div class="form-text">Tanggal kenaikan gaji yang akan datang.</div>
                             </div>
-                        </div>
-                         
-                         <div class="mb-3">
-                            <label class="form-label">Tanggal Kenaikan Selanjutnya</label>
-                             <input type="date" name="tanggal_gaji_baru" id="tanggal_gaji_baru" class="form-control">
-                              <div class="form-text">Tanggal kenaikan gaji yang akan datang.</div>
                         </div>
 
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary" onclick="setTimeout(() => { $('#modalPrint').modal('hide'); }, 1000);">
+                        <button type="submit" class="btn btn-primary"
+                            onclick="setTimeout(() => { $('#modalPrint').modal('hide'); }, 1000);">
                             <i class="bx bx-printer me-1"></i> Cetak PDF
                         </button>
                     </div>
@@ -178,25 +185,25 @@
     </div>
 
     @push('scripts')
-    <script>
-        function openPrintModal(url, nextDate) {
-            // Set form action
-            document.getElementById('formPrint').action = url;
-            
-            // Set next date if available, otherwise clear
-            if(nextDate) {
-                 // Format: YYYY-MM-DD
-                 // Assumes nextDate is passed as YYYY-MM-DD string
-                 document.getElementById('tanggal_gaji_baru').value = nextDate;
-            } else {
-                 document.getElementById('tanggal_gaji_baru').value = '';
-            }
+        <script>
+            function openPrintModal(url, nextDate) {
+                // Set form action
+                document.getElementById('formPrint').action = url;
 
-            // Show modal
-            var myModal = new bootstrap.Modal(document.getElementById('modalPrint'));
-            myModal.show();
-        }
-    </script>
+                // Set next date if available, otherwise clear
+                if (nextDate) {
+                    // Format: YYYY-MM-DD
+                    // Assumes nextDate is passed as YYYY-MM-DD string
+                    document.getElementById('tanggal_gaji_baru').value = nextDate;
+                } else {
+                    document.getElementById('tanggal_gaji_baru').value = '';
+                }
+
+                // Show modal
+                var myModal = new bootstrap.Modal(document.getElementById('modalPrint'));
+                myModal.show();
+            }
+        </script>
     @endpush
 
 </x-main-layout>

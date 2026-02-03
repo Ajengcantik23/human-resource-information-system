@@ -41,10 +41,17 @@ class GajiPegawaiController extends Controller
     public function create()
     {
         // Only show employees that don't have a salary record yet
-        // OR we can just show all and let the validation handle it, 
-        // but filtering is better UX to prevent duplicates.
         $pegawai = Pegawai::doesntHave('gajiPegawai')->orderBy('nama')->get();
         return view('gaji-pegawai.create', compact('pegawai'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(GajiPegawai $gajiPegawai)
+    {
+        $pegawai = Pegawai::orderBy('nama')->get();
+        return view('gaji-pegawai.edit', compact('gajiPegawai', 'pegawai'));
     }
 
     /**
@@ -55,6 +62,7 @@ class GajiPegawaiController extends Controller
         $request->validate([
             'pegawai_id' => 'required|exists:pegawai,id|unique:gaji_pegawai,pegawai_id',
             'gaji_sekarang' => 'required|numeric|min:0',
+            'jumlah_kenaikan' => 'required|numeric|min:0',
             'tanggal_kenaikan_gaji' => 'required|date',
         ]);
 
@@ -62,6 +70,24 @@ class GajiPegawaiController extends Controller
 
         return redirect()->route('gaji-pegawai.index')
             ->with('success', 'Data gaji pegawai berhasil ditambahkan');
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, GajiPegawai $gajiPegawai)
+    {
+        $request->validate([
+            'pegawai_id' => 'required|exists:pegawai,id|unique:gaji_pegawai,pegawai_id,' . $gajiPegawai->id,
+            'gaji_sekarang' => 'required|numeric|min:0',
+            'jumlah_kenaikan' => 'required|numeric|min:0',
+            'tanggal_kenaikan_gaji' => 'required|date',
+        ]);
+
+        $gajiPegawai->update($request->all());
+
+        return redirect()->route('gaji-pegawai.index')
+            ->with('success', 'Data gaji pegawai berhasil diperbarui');
     }
 
     /**
@@ -87,7 +113,6 @@ class GajiPegawaiController extends Controller
             'nomor_sk' => $request->nomor_sk ?? '....',
             'tanggal_sk' => $request->tanggal_sk,
             'masa_kerja_tahun' => $request->masa_kerja_tahun ?? '-',
-            'masa_kerja_bulan' => $request->masa_kerja_bulan ?? '-',
             'tanggal_gaji_baru' => $request->tanggal_gaji_baru,
             'dasar_peraturan' => $request->dasar_peraturan 
         ];

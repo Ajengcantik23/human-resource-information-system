@@ -5,6 +5,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PegawaiController;
 use App\Http\Controllers\KenaikanGajiController;
 use App\Http\Controllers\GajiPegawaiController;
+use App\Http\Controllers\DashboardController;
 
 /*
 |--------------------------------------------------------------------------
@@ -12,7 +13,7 @@ use App\Http\Controllers\GajiPegawaiController;
 |--------------------------------------------------------------------------
 */
 Route::get('/', function () {
-    return redirect('/dashboard/pegawai');
+    return redirect('/dashboard');
 });
 
 /*
@@ -21,6 +22,12 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 Route::middleware(['auth'])->group(function () {
+
+    /*
+    | Dashboard
+    */
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
 
     /*
     | Data Pegawai (CRUD + Search)
@@ -56,8 +63,7 @@ Route::middleware(['auth'])->group(function () {
         ->name('gaji-pegawai.print');
 
     Route::resource('dashboard/gaji-pegawai', GajiPegawaiController::class)
-        ->names('gaji-pegawai')
-        ->only(['index', 'create', 'store', 'destroy']);
+        ->names('gaji-pegawai');
 
     /*
     | Profile

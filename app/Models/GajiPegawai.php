@@ -11,6 +11,7 @@ class GajiPegawai extends Model
     protected $fillable = [
         'pegawai_id',
         'gaji_sekarang',
+        'jumlah_kenaikan',
         'tanggal_kenaikan_gaji',
     ];
 

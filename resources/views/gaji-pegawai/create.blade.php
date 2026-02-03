@@ -66,6 +66,20 @@
                     </div>
                 </div>
 
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Nominal Kenaikan (Rp) <span class="text-danger">*</span></label>
+                        <div class="input-group">
+                            <span class="input-group-text">Rp</span>
+                            <input type="number" name="jumlah_kenaikan" class="form-control @error('jumlah_kenaikan') is-invalid @enderror" 
+                                value="{{ old('jumlah_kenaikan') }}" placeholder="Contoh: 100000" min="0" required>
+                             @error('jumlah_kenaikan')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+
                 <div class="d-flex justify-content-end mt-4">
                     <button type="submit" class="btn btn-primary" {{ $pegawai->isEmpty() ? 'disabled' : '' }}>
                         <i class="bx bx-save"></i> Simpan Data

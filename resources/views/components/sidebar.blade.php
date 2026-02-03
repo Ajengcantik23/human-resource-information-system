@@ -22,14 +22,14 @@
         </li>
 
         <!-- Dashboard -->
-        <li class="menu-item {{ request()->routeIs('pegawai.index') ? 'active' : '' }}">
-            <a href="{{ route('pegawai.index') }}" class="menu-link">
+        <li class="menu-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+            <a href="{{ route('dashboard') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-home-circle"></i>
                 <div data-i18n="Analytics">Dashboard</div>
             </a>
         </li>
 
-        <li class="menu-item {{ request()->routeIs('pegawai.index') ? 'active' : '' }}">
+        <li class="menu-item {{ request()->routeIs('pegawai.*') ? 'active' : '' }}">
             <a href="{{ route('pegawai.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bx-group"></i>
                 <div data-i18n="Analytics">Pegawai</div>
@@ -42,14 +42,6 @@
                 <div data-i18n="Analytics">Gaji Pegawai</div>
             </a>
         </li>
-        
-        <li class="menu-item {{ request()->routeIs('kenaikan-gaji.*') ? 'active' : '' }}">
-            <a href="{{ route('kenaikan-gaji.index') }}" class="menu-link">
-                <i class="menu-icon tf-icons bx bx-money"></i>
-                <div data-i18n="Analytics">Kenaikan Gaji</div>
-            </a>
-        </li>
 
-        
     </ul>
 </aside>
